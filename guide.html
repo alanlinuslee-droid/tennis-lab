@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Filming guide - Tennis Lab</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23c9e02e'/></svg>" />
+    <script type="module" crossorigin src="/tennis-lab/assets/guide-Crbh2dcL.js"></script>
+    <link rel="modulepreload" crossorigin href="/tennis-lab/assets/units-Bx3JmzR8.js">
+    <link rel="stylesheet" crossorigin href="/tennis-lab/assets/guide-B17QA6WP.css">
+  </head>
+  <body>
+    <header>
+      <h1>How to film your forehand</h1>
+      <button id="print" class="screen" type="button">Print or save as PDF</button>
+    </header>
+    <p>You need two short clips of about 10 forehands: one from the side and one from behind. The side clip gives most of the numbers.</p>
+    <p class="screen">To have it on court without internet, save it as a PDF and send it to your phone. <a href="./">Back to the simulator</a></p>
+
+    <h2>1. Place the phone</h2>
+    <figure><div id="fig-map"></div><figcaption>Drawn to scale for a right-hander. If you hit left-handed, put the side phone on your left.</figcaption></figure>
+    <ul>
+      <li>Use slow motion at <b>240 fps</b>, or 120 if that is the most you have.</li>
+      <li>Use a tripod or a fixed support. Set the phone sideways and level, with no zooming or panning.</li>
+      <li>Film in bright daylight, so the ball and racket blur less.</li>
+      <li>One phone is enough: film the side view first, then move it behind you.</li>
+    </ul>
+
+    <h2>2. Match the side view</h2>
+    <figure><div id="fig-side"></div><figcaption>Phone about 1 m high, level with your contact point. The racket looks like a thin line, because you see it edge-on.</figcaption></figure>
+
+    <h2>3. Match the back view</h2>
+    <figure><div id="fig-back"></div><figcaption>Phone 2 m high or more. This view shows direction, landing point, how you lean, and your elbow bend.</figcaption></figure>
+
+    <h2>4. Film a ruler before you hit</h2>
+    <figure><div id="fig-ruler"></div><figcaption>In the side view, hold the racket straight up for two seconds, strings facing the phone. This turns pixels into centimeters.</figcaption></figure>
+
+    <h2>5. Hit</h2>
+    <ul>
+      <li>Film one test ball first, and check at home that the clip opens in Measure from video. Some phone video formats don't open in every browser.</li>
+      <li>Hit about 10 normal rally balls straight down the court, all from about the same spot. Don't aim for your best ones.</li>
+      <li>Add 5 low balls if you can.</li>
+      <li>Note where each ball lands. That helps estimate spin.</li>
+    </ul>
+
+    <h2>6. Know the frames that matter</h2>
+    <p>Choose 3 to 5 typical forehands from the side view. For each one you need <b>6 frames before contact, contact, and 10 after</b>, in a row, without skipping any. These are the eight around contact:</p>
+    <div id="fig-strip"></div>
+    <p>These samples are close-ups at 240 fps. The dashed lines stay fixed, so you can see how far the ball and racket move. At 120 fps, everything moves twice as far between frames.</p>
+    <ul>
+      <li><b>Before contact</b> gives racket speed, swing path and the incoming ball.</li>
+      <li><b>Contact</b> gives contact height and a rough face angle. Contact is very short, so if you don't have the exact moment, use the closest frame.</li>
+      <li><b>After contact</b> gives ball speed and launch angle. All 10 frames matter: with only 4, the launch angle can be off by more than 2°.</li>
+    </ul>
+
+    <h2>7. Measure on your computer</h2>
+    <ol>
+      <li>Copy the original clips to a private folder on your computer.</li>
+      <li>In Tennis Lab, open <a href="measure.html">Measure from video</a> in Chrome or Edge, choose the side clip, and follow the steps. It takes you through the frames, so you don't need to save them.</li>
+                  <li>Enter the fps you filmed at. Some phones export slow motion at 30 fps, and the wrong setting makes every speed wrong.</li>
+    </ol>
+    <p><b>If the clip won't open,</b> save the frames as pictures instead. In VLC, a free video player, <kbd>E</kbd> moves one frame forward and <kbd>Shift</kbd> + <kbd>S</kbd> saves the picture. Name them in order: <code>fh1-00-ruler.png</code>, then <code>fh1-01.png</code> to <code>fh1-17.png</code>. Don't crop or resize them. Then choose all of them together in Measure from video.</p>
+
+    <h2>Before you leave the court</h2>
+    <ul class="checks">
+      <li><label><input type="checkbox" /> The ruler is in the side clip</label></li>
+      <li><label><input type="checkbox" /> Feet and ball are visible at contact</label></li>
+      <li><label><input type="checkbox" /> The phone did not move between the ruler and the last ball</label></li>
+      <li><label><input type="checkbox" /> The ball is a clear spot, not a long streak</label></li>
+      <li><label><input type="checkbox" /> I wrote down the fps and where the balls landed</label></li>
+      <li><label><input type="checkbox" /> Anyone else in the video is fine with it</label></li>
+    </ul>
+  </body>
+</html>

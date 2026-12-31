@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tennis Lab</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23c9e02e'/></svg>" />
+    <script type="module" crossorigin src="/tennis-lab/assets/index-Dad1tm9M.js"></script>
+    <link rel="modulepreload" crossorigin href="/tennis-lab/assets/units-Bx3JmzR8.js">
+    <link rel="modulepreload" crossorigin href="/tennis-lab/assets/store-BqpCs6e_.js">
+    <link rel="stylesheet" crossorigin href="/tennis-lab/assets/index-gY3_OcdZ.css">
+  </head>
+  <body>
+    <aside>
+      <h1>Tennis Lab</h1>
+      <div class="modes" role="radiogroup" aria-label="What to set">
+        <label><input type="radio" name="mode" id="mode-racket" checked /> Racket</label>
+        <label><input type="radio" name="mode" id="mode-ball" /> Ball</label>
+        <label><input type="radio" name="mode" id="mode-serve" /> Serve</label>
+      </div>
+      <div class="buttons">
+        <button id="hit" type="button">Hit the ball</button>
+        <button id="slow" type="button" aria-pressed="false">Slow motion</button>
+        <button id="close-up" type="button">Close-up</button>
+        <button id="reset-view" type="button">Reset view</button>
+      </div>
+      <div class="buttons">
+        <button id="mine" type="button">Use my measurements</button>
+      </div>
+      <p id="mine-status" class="note" role="status"></p>
+      <details>
+        <summary>My measurements</summary>
+        <p class="note">Body heights, arm measurements and serve contact height. Once saved, they are the starting values each time you open the app. They stay in this browser.</p>
+        <div class="buttons">
+          <button id="mine-save" type="button">Save what is on screen</button>
+          <button id="mine-file" type="button">Load from a file</button>
+        </div>
+        <input id="mine-pick" type="file" accept=".json,application/json" hidden />
+      </details>
+
+      <div id="ball-panel" hidden><div id="ball-shot"></div></div>
+
+      <div id="serve-panel" hidden>
+        <div class="field">
+          <label for="serve-type">Starting values</label>
+          <select id="serve-type">
+            <option value="flat" selected>Flat</option>
+            <option value="slice">Slice</option>
+            <option value="kick">Kick</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="serve-side">Serving from</label>
+          <select id="serve-side">
+            <option value="deuce" selected>Deuce side (right)</option>
+            <option value="ad">Advantage side (left)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="serve-target">Target</label>
+          <select id="serve-target">
+            <option value="wide">Wide</option>
+            <option value="body" selected>Body</option>
+            <option value="T">Down the T</option>
+          </select>
+        </div>
+        <div id="serve-shot"></div>
+        <p class="note">The app aims for you, in the middle of the launch angles that go in. The two thin lines show the lowest and highest of them.</p>
+        <p id="serve-status" class="note" role="status"></p>
+        <details open>
+          <summary>Speed against room for error</summary>
+          <p class="note">How far the launch angle can vary, up and down, and still go in. Uses your brush direction, height, side and target.</p>
+          <div id="serve-chart"></div>
+          <details><summary>Show as a table</summary><div id="serve-chart-table" class="scroll"></div></details>
+        </details>
+        <details>
+          <summary>What do I need for this speed?</summary>
+          <div id="serve-wanted"></div>
+          <div id="serve-needs" class="scroll"></div>
+          <p class="note">Racket speed is at the middle of the strings. Negative angles point down. It depends on the racket bounciness in Advanced, which is an estimate.</p>
+        </details>
+        <details>
+          <summary>Extra contact height</summary>
+          <p class="note">Same serve, hit a little higher.</p>
+          <div id="serve-heights" class="scroll"></div>
+        </details>
+        <details>
+          <summary>Miss your aim</summary>
+          <div id="serve-miss"></div>
+          <button id="serve-on-aim" type="button">Back on aim</button>
+        </details>
+        <p class="note">The model leaves out part of a real kick serve: here the ball jumps higher after the bounce, but hardly sideways. The ball is treated as still at contact.</p>
+      </div>
+
+      <div id="racket-panel">
+        <div class="field">
+          <label for="grip">Starting values</label>
+          <select id="grip">
+            <option value="eastern">Eastern forehand</option>
+            <option value="semi" selected>Semi-western forehand</option>
+            <option value="western">Western forehand</option>
+            <option value="slice">Slice</option>
+          </select>
+        </div>
+        <div id="swing"></div>
+        <fieldset id="adjust" class="ticks">
+          <legend>When I change the direction, adjust</legend>
+          <label><input type="checkbox" id="adjust-body" /> Body</label>
+          <label><input type="checkbox" id="adjust-wrist" /> Wrist</label>
+          <label><input type="checkbox" id="adjust-point" checked /> Contact point</label>
+          <p id="adjust-note" class="note" role="status"></p>
+        </fieldset>
+        <p id="meet-note" class="note"></p>
+        <details>
+          <summary>Swing direction</summary>
+          <p class="note">Where the strings face does most of the aiming. Swinging 10° to one side moves the ball only about 2° that way, and adds sidespin. The swing turns with your body, and by half with your arm when you meet the ball earlier or later: an estimate. Moving it here changes only the swing, so the shot direction follows a little.</p>
+          <div id="direction"></div>
+        </details>
+        <details><summary>Incoming ball</summary><div id="incoming"></div></details>
+        <details>
+          <summary>My shot</summary>
+          <p class="note">How much each part varies from one swing to the next. The dots on the court are 200 swings inside these ranges: white is in, red is out.</p>
+          <div id="ranges"></div>
+          <div class="buttons">
+            <button id="save" type="button">Save my shot</button>
+            <button id="load" type="button">Load</button>
+            <button id="erase" type="button">Erase my data</button>
+          </div>
+          <p id="save-status" class="note" role="status"></p>
+          <p class="note">Saves the swing, incoming ball, ranges, goal, arm and body heights in this browser only. Erasing also removes your measurements and shots measured from video.</p>
+        </details>
+        <details>
+          <summary>Safest swing</summary>
+          <p class="note">Keeps your racket speed, contact height and aim. Finds the path and face angle with the most room for error in this model.</p>
+          <div class="field">
+            <label for="goal">Goal</label>
+            <select id="goal">
+              <option value="5.485" selected>Past the service line</option>
+              <option value="3">Last 3 m of the court</option>
+              <option value="0">Anywhere in</option>
+            </select>
+          </div>
+          <div id="goal-extra"></div>
+          <div class="buttons"><button id="find" type="button">Find the safest swing</button></div>
+          <p id="find-status" class="note" role="status"></p>
+        </details>
+        <details>
+          <summary>Arm bend and spacing</summary>
+          <p class="note">Same body rotation, different elbow bend. Your racket speed above is the speed at your own bend.</p>
+          <div id="arm"></div>
+          <div id="arm-table" class="scroll"></div>
+          <p id="arm-note" class="note"></p>
+          <p class="note">Same body rotation and elbow bend, different spacing. The armpit angle here is between your side and a line from your shoulder to your hand.</p>
+          <div id="spacing"></div>
+          <div id="spacing-table" class="scroll"></div>
+          <p id="spacing-note" class="note"></p>
+          <p class="note">This compares speeds only: it does not change the shot or the player on the court. The 60° for comfortable spacing is an estimate. Being jammed also makes a clean hit harder, and stretching costs balance; neither is counted.</p>
+          <p class="note">Leverage only. It leaves out wrist, forearm and shoulder rotation, and a bent or tucked arm may be easier to turn faster, so the real difference can be smaller or even reversed.</p>
+          <details><summary>Arm measurements</summary><div id="arm-size"></div></details>
+        </details>
+        <details>
+          <summary>Film and measure my strokes</summary>
+          <p class="note">Where to put the phone, what the picture should look like, and which frames to pick.</p>
+          <p><a href="guide.html" target="_blank">Open the filming guide</a></p>
+          <p><a href="measure.html">Measure from video</a></p>
+        </details>
+        <details>
+          <summary>Body heights</summary>
+          <p class="note">Marks contact zones on the post beside the racket: gold is the waist, purple the shoulder. The knees-bent heights are for a mid-height ball: in slow motion the player bends more and leans toward the racket for lower balls, and stands taller, jumps and leans away from it for higher ones. How much more is an estimate. Changing one height moves the others in proportion. They do not change the ball.</p>
+          <div id="body"></div>
+        </details>
+      </div>
+
+      <details>
+        <summary>Advanced</summary>
+        <p class="note">Apart from the measured court bounce, these are starting estimates, not measurements of a real court, ball or racket.</p>
+        <div class="field">
+          <label for="court-bounce">Court bounce</label>
+          <select id="court-bounce">
+            <option value="measured" selected>Measured</option>
+            <option value="fixed">Fixed 75%</option>
+          </select>
+        </div>
+        <p id="court-measured" class="note">Follows bounces photographed on one acrylic hard court, at about 60 km/h and up to about 1500 rpm. With more spin for its speed than that, the ball bounces as if it had the most spin measured, and the results say so.</p>
+        <div id="court-fixed" hidden></div>
+        <div id="advanced"></div>
+        <button id="reset-advanced" type="button">Restore defaults</button>
+      </details>
+      <ul class="legend">
+        <li><i style="background: #ffe14a"></i>Flight</li>
+        <li><i style="background: #ff9448"></i>After the bounce</li>
+        <li><i style="background: #35e0d0"></i>Safest swing, or the limits of a serve</li>
+        <li><i style="background: #1747d1"></i>Swing path</li>
+        <li><i style="background: #c2188f"></i>Where the face points</li>
+        <li><i style="background: #222222"></i>Incoming ball, and the path over the ground</li>
+      </ul>
+      <p class="note">
+        Drag to rotate, scroll to zoom. The ball is real size up close and drawn up to 4 times larger from far away.
+        This is a simplified model, not a coach.
+      </p>
+    </aside>
+    <main>
+      <div id="view"></div>
+      <div id="replay" hidden>
+        <div class="replay-controls">
+          <button id="replay-play" type="button">Play</button>
+          <button id="replay-contact" type="button">Go to contact</button>
+          <input id="replay-scrub" type="range" step="1" aria-label="Moment in the hit" />
+          <output id="replay-time"></output>
+          <label>Speed
+            <select id="replay-speed">
+              <option value="1">Real time</option>
+              <option value="10">10 times slower</option>
+              <option value="40" selected>40 times slower</option>
+              <option value="200">200 times slower</option>
+            </select>
+          </label>
+          <label>Camera
+            <select id="replay-camera">
+              <option value="side">Side</option>
+              <option value="behind">Behind you</option>
+              <option value="above">Above</option>
+              <option value="contact">Close-up on contact</option>
+              <option value="free">Free</option>
+            </select>
+          </label>
+          <label><input id="replay-figure" type="checkbox" checked /> Show player</label>
+        </div>
+        <p id="replay-serve" class="note" hidden>The ball's flight and spin, and the racket at contact, come from the model. The rest is drawn: a right-handed serve from a platform stance, whose key positions and timing were estimated by eye from video of professionals, and checked against published averages. It is not your serve, and not advice. The toss is drawn falling onto the racket, as in the video, but the model hits a still ball: it leaves out that fall, about 13 km/h. Contact is 22 cm inside the baseline for a flat serve and 5 cm for a kick, which are estimates. A real hit lasts about 5 ms: the pause and the squashed ball are only for show.</p>
+        <p id="replay-forehand" class="note">The ball's flight and spin, and the racket at contact, come from the model. The rest is drawn: a right-handed forehand whose order of movement (legs, hips, trunk, arm, racket) follows published measurements of professionals. The arm and racket of a topspin shot were estimated by eye from slow-motion video of a professional, and those of a slice follow common coaching descriptions. It is not your swing, and not advice. The model treats contact as instant: a real hit lasts about 5 ms, so the replay pauses there and the squashed ball is only for show.</p>
+      </div>
+      <div id="results">
+        <section id="readout" aria-live="polite" aria-label="Shot result"></section>
+        <div id="compare" class="scroll" aria-live="polite"></div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Measure from video - Tennis Lab</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23c9e02e'/></svg>" />
+    <script type="module" crossorigin src="/tennis-lab/assets/measure-m-afFQgv.js"></script>
+    <link rel="modulepreload" crossorigin href="/tennis-lab/assets/units-Bx3JmzR8.js">
+    <link rel="modulepreload" crossorigin href="/tennis-lab/assets/store-BqpCs6e_.js">
+    <link rel="stylesheet" crossorigin href="/tennis-lab/assets/measure-CetZyn12.css">
+  </head>
+  <body>
+    <header>
+      <h1>Measure from video</h1>
+      <a href="./">Back to the simulator</a>
+      <a href="guide.html" target="_blank">Filming guide</a>
+    </header>
+    <p>Open your side-view clip, or a set of frames saved from it. The file stays on your device: this page only reads it in your browser.</p>
+
+    <div class="setup">
+      <label>Clip or pictures <input id="files" type="file" accept="video/*,image/*,.mov,.mp4,.m4v,.webm" multiple /></label>
+      <label>Filmed at
+        <select id="filmed-fps">
+          <option value="240" selected>240 fps</option>
+          <option value="120">120 fps</option>
+          <option value="60">60 fps</option>
+          <option value="30">30 fps</option>
+        </select>
+      </label>
+      <label id="playback-field" hidden><input id="plays-slow" type="checkbox" /> The clip plays in slow motion</label>
+      <label>Racket length <input id="ruler-length" type="number" min="40" max="80" step="0.1" value="68.5" /> cm</label>
+    </div>
+    <p id="file-status" class="note" role="status"></p>
+
+    <div id="work" hidden>
+      <div>
+        <div id="stage"><canvas id="picture"></canvas><canvas id="loupe" width="180" height="180" hidden></canvas><div id="holder" aria-hidden="true"></div></div>
+        <div class="controls">
+          <button id="back-10" type="button" aria-label="Back 10 frames">-10</button>
+          <button id="back-1" type="button">Previous frame</button>
+          <button id="on-1" type="button">Next frame</button>
+          <button id="on-10" type="button" aria-label="Forward 10 frames">+10</button>
+          <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the clip" />
+          <span id="where" class="note"></span>
+        </div>
+        <p class="note">The left and right arrow keys also move one frame.</p>
+      </div>
+      <div>
+        <p id="help" aria-live="polite"></p>
+        <div class="controls">
+          <button id="undo" type="button">Undo</button>
+          <button id="clear-step" type="button">Clear this step</button>
+        </div>
+        <p><label><input id="auto-next" type="checkbox" checked /> Go to the next frame after each click on something moving</label></p>
+        <ol id="steps"></ol>
+        <h2>Extra details</h2>
+        <p><label>Contact to landing point <input id="landing" type="number" min="1" max="35" step="0.1" /> m</label></p>
+        <p class="note">Optional, for spin. Measured along the ground. Baseline to baseline is 23.77 m.</p>
+        <p><label>How far off a click may be <input id="click-error" type="number" min="0" max="30" step="1" value="3" /> pixels</label></p>
+      </div>
+    </div>
+
+    <h2>This shot</h2>
+    <ul id="warnings" role="alert"></ul>
+    <div class="tables"><div id="results" class="scroll">Open a clip and start clicking.</div><div id="model" class="scroll"></div></div>
+    <p id="check"></p>
+    <p class="note">"Likely within" covers careless clicks and a 3% error in scale. It does not cover a phone at an angle, a ball hit crosscourt, or the wrong fps.</p>
+    <button id="add" class="main" type="button" disabled>Add this shot</button>
+
+    <h2>Your shots</h2>
+    <div id="shots" class="scroll"></div>
+    <div class="controls">
+      <button id="send" class="main" type="button" disabled>Use the average as My shot</button>
+      <button id="forget" type="button" disabled>Erase measured shots</button>
+    </div>
+    <p class="note">This replaces the swing and incoming ball saved in My shot, and keeps your body and arm values. With 3 or more shots it also sets your room for error from how much they vary. The face angle used is the one that fits your launch angle.</p>
+    <p id="send-status" class="note" role="status"></p>
+  </body>
+</html>
